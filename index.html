@@ -17,20 +17,20 @@
     </div>
 
     <!--MAIN DIV INSIDE THIS I WILL HAVE OTHER DIVS-->
-    <DIV class="absolute left-[247px] top-[48px] flex flex-col gap-[54px] w-[1062px] z-[1]">
+    <DIV class="absolute left-[247px] top-[48px] flex flex-col gap-[54px] max-w-[1062px] w-full z-[1] ">
 
         <!--THIS IS MADE TO GIVE GAP BETWEEN TODO LIST AND INPUT GAP OF 44PX-->
         <div class="flex flex-col items-center  w-[1062px] flex flex-col gap-[44px]">
-        <div class=" z-31px] w-[436px] h-[93px] bg-[#D9D9D980]/50 flex items-center justify-center rounded-[85px] backdrop-blur-[32px] bg-[#D9D9D980/50]">
+        <div class=" z-31px max-w-[436px] w-full bg-[#D9D9D980]/50 flex items-center justify-center rounded-[85px] backdrop-blur-[32px] bg-[#D9D9D980/50]">
         <p class="text-[64px] font-[400] leading-[1] text-center tracking-0 bg-gradient-to-r from-[#C4564D] to-[#864B49] bg-clip-text text-transparent font-[baloo]" >To-Do List</p>    
         </div>
         
     <!--Input line div-->
-    <div class="flex justify-between items-center w-[1062px] ">
-        <input id="input_box" class="pb-4 pr-2 w-[614px] h-[81px] rounded-[8px] text-white/70 text-[35px]  backdrop-blur-[12px] bg-[#C4BABA5E]/37 border-1  border-white flex items-center pt-5 pl-2" type="text"  >
+    <div class="flex justify-between items-center max-w-[1062px] w-full ">
+        <input id="input_box" class="pb-4 pr-2 max-w-[614px] w-full h-[81px] rounded-[8px] text-white/70 text-[35px]  backdrop-blur-[12px] bg-[#C4BABA5E]/37 border-1  border-white flex items-center pt-5 pl-2" type="text"  >
         <img id="add_button" class="cursor-pointer" onclick="addTask()" src="Assets/Plus.png" alt="img">
         <!--our task status div (complete , pending etc)-->
-        <div class="relative flex items-center justify-center border-1 w-[250px]  h-[62px] border-1 border-white rounded-[2px]  backdrop-blur-[12px] bg-[#C4BABA5E]/80">
+        <div class="relative flex items-center justify-center border-1 max-w-[250px] w-full  h-[62px] border-1 border-white rounded-[2px]  backdrop-blur-[12px] bg-[#C4BABA5E]/80">
             
             <select id="filter_select" class="text-[24px] appearance-none font-[400] font-[baloo] pl-5 text-white w-[250px] focus:outline-none " name="all" selected>
                 <option id="select_all"  class="bg-[#5c5858] border-white " value="all" selected>ALL</option>
@@ -71,7 +71,7 @@
 
     </div> -->
 
-    <ul id="listContainer" class=" relative flex flex-col gap-[24px] pl-5 break-words " >
+    <ul id="listContainer" class=" relative flex flex-col gap-[24px] pl-5 break-words  " >
         <!-- <li id="subList"  class="pl-[33px] pb-2 flex items-center w-[735px] h-[78px] border-1 border-white/70 rounded-[85px] backdrop-blur-[32px] bg-[#C4BABA5E]/50 ">
              <p id="text" class="text-[30px] font-[400] font-[baloo tammudu] leading-[1] tracking-0 text-white ">Do Homework</p>
         <div class="absolute left-[566px] flex items-center gap-[19px] h-[50px] w-[135px]">

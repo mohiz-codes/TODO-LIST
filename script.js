@@ -1,5 +1,4 @@
 
-
 let input = document.getElementById("input_box")
 let AddTask = document.getElementById("add_button")
 let mainList = document.getElementById("listContainer")
@@ -77,19 +76,20 @@ function addTask() {
 function createTask(text,status) {
     
     let newList = document.createElement("li");
-    newList.className = "pl-[33px] pb-5 pt-4 break-word pb-2 flex items-center w-[735px] min-h-[78px] border-1 border-white/70 rounded-[85px] backdrop-blur-[32px] bg-[#C4BABA5E]/50 ";
+    newList.className = "pl-[33px] pb-5 pt-4 break-word pb-2 flex items-center  max-w-[735px] w-full min-h-[78px] border-1 border-white/70 rounded-[85px] backdrop-blur-[32px] bg-[#C4BABA5E]/50 ";
     newList.dataset.status = status;
 
     let newPara = document.createElement("p");
-    newPara.className = "text-[30px] max-w-[533px] font-[400] font-[baloo tammudu] leading-[1] tracking-0 text-white";
+    newPara.className = "text-[30px] max-[746px]:text-[20px] max-w-[533px] w-full max-[746px]:max-w-[340px] max-[746px]:w-full  font-[400] font-[baloo tammudu] leading-[1] tracking-0 text-white";
     newPara.textContent = text;
 
     let newDiv = document.createElement("div");
-    newDiv.className = "absolute left-[566px] flex items-center gap-[19px] h-[50px] w-[135px]";
+    newDiv.className = "max-[540px]:gap-[2px] absolute left-[566px] max-[746px]:left-[500px] max-[666px]:left-[450px] max-[620px]:left-[380px] flex items-center gap-[19px] h-[50px] w-[135px]";
 
     let newImg1 = document.createElement("img");
     newImg1.src = "./Assets/Component 1.png";
     newImg1.className = "w-[55px] h-[50px]";
+
     if (status === "Complete") {
     newImg1.isChecked = true;
 } else {
