@@ -7,6 +7,42 @@ let filterSelect = document.getElementById("filter_select")
 let idx = 0;
 let tasks = [];
 
+
+function saveTask() {
+    
+    let save = [];
+
+    for (let i = 0; i < tasks.length; i++) {
+       save.push({
+        text : tasks[i].text,
+        status : tasks[i].status
+
+       })     
+    }
+    localStorage.setItem("myTask", JSON.stringify(save));
+
+}
+
+function loadTask() {
+    
+    let saved = JSON.parse(localStorage.getItem("myTask"));
+
+    if(!saved.length && !Array.isArray(saved)) {
+        return;
+    }
+
+    for (let i = 0; i < saved.length; i++) {
+        if (saved == null) {
+            return
+        }
+        else{
+            createTask(saved[i].text,saved[i].status)
+        }
+        
+    }
+}
+
+
 function filterTasks() {
     let filterValue = filterSelect.value;
 
@@ -30,21 +66,35 @@ function addTask() {
         return;
     }
 
+    createTask(input.value, "Incomplete")
+
+    filterTasks();
+    input.value = "";
+     saveTask();
+}
+
+
+function createTask(text,status) {
+    
     let newList = document.createElement("li");
-    newList.className = "pl-[33px] break-word pb-2 flex items-center w-[735px] min-h-[78px] border-1 border-white/70 rounded-[85px] backdrop-blur-[32px] bg-[#C4BABA5E]/50 ";
-    newList.dataset.status = "Incomplete";
+    newList.className = "pl-[33px] pb-5 pt-4 break-word pb-2 flex items-center w-[735px] min-h-[78px] border-1 border-white/70 rounded-[85px] backdrop-blur-[32px] bg-[#C4BABA5E]/50 ";
+    newList.dataset.status = status;
 
     let newPara = document.createElement("p");
     newPara.className = "text-[30px] max-w-[533px] font-[400] font-[baloo tammudu] leading-[1] tracking-0 text-white";
-    newPara.textContent = input.value;
+    newPara.textContent = text;
 
     let newDiv = document.createElement("div");
     newDiv.className = "absolute left-[566px] flex items-center gap-[19px] h-[50px] w-[135px]";
 
     let newImg1 = document.createElement("img");
-    newImg1.src = "Assets/Component 1.png";
+    newImg1.src = "./Assets/Component 1.png";
     newImg1.className = "w-[55px] h-[50px]";
+    if (status === "Complete") {
+    newImg1.isChecked = true;
+} else {
     newImg1.isChecked = false;
+}
 
     newImg1.onclick = function () {
         if (!newImg1.isChecked) {
@@ -53,12 +103,14 @@ function addTask() {
             newImg1.isChecked = true;
             newList.dataset.status = "Complete";
             task.status = "Complete";
+            saveTask();
         } else {
             newImg1.src = "Assets/Component 1.png";
             newPara.classList.remove("line-through");
             newImg1.isChecked = false;
             newList.dataset.status = "Incomplete";
             task.status = "Incomplete";
+              saveTask();
         }
 
         filterTasks();
@@ -70,6 +122,7 @@ function addTask() {
     delIcon.onclick = function () {
         newList.remove();
         tasks = tasks.filter(item => item.el !== newList);
+          saveTask();
     };
 
     newDiv.append(newImg1, delIcon);
@@ -78,13 +131,21 @@ function addTask() {
 
     let task = {
         el: newList,
-        status: "Incomplete"
+        status: "Incomplete",
+        text : text
     };
 
     tasks.push(task);
-    filterTasks();
-    idx++;
-    input.value = "";
+     
 }
 
 filterSelect.addEventListener("change", filterTasks);
+
+//FOR PRESS ENTER TO ADD TASKS
+input.addEventListener("keypress", function(event) {
+    if(event.key === "Enter") {
+        addTask();
+    }
+});
+
+loadTask();

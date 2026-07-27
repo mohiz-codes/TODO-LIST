@@ -11,9 +11,10 @@
                 
 <link href="https://fonts.googleapis.com/css2?family=Baloo+Tammudu+2" rel="stylesheet">
   </head>
-  <body class=" relative overflow-hidden bg-black/50">
-   
-    <video class=" -z-[100px]" autoplay loop muted src="Assets/Chillhop - White Oak.mp4"></video>
+  <body class=" relative bg-black/50">
+   <div class="video fixed inset-0">
+    <video class=" -z-[100px] w-full h-full object-cover" autoplay loop muted src="Assets/Chillhop - White Oak.mp4"></video>
+    </div>
 
     <!--MAIN DIV INSIDE THIS I WILL HAVE OTHER DIVS-->
     <DIV class="absolute left-[247px] top-[48px] flex flex-col gap-[54px] w-[1062px] z-[1]">
@@ -36,12 +37,12 @@
                 <option id="select_comp"   class="bg-[#5c5858] " value="Complete"  >Completed</option>
                 <option id="select_incomp"  class="bg-[#5c5858] " value="Incomplete">Incomplete</option>
            </select>
-           <img class="absolute left-[191px]" src="Assets/Chevron Down.png" alt="img">
+           <img  class="absolute left-[191px] pointer-events-none" src="Assets/Chevron Down.png" alt="img">
         </div>
     </div>
     </div>
 
-    <div class="max-h-[306px] overflow-y-auto scrollbar-none">
+    <div class="max-h-[calc(100vh-350px)] overflow-y-auto scrollbar-none">
     <!-- <div class=" pl-[33px] pb-2 flex items-center w-[735px] h-[78px] border-1 border-white/70 rounded-[85px] backdrop-blur-[32px] bg-[#C4BABA5E]/50">
         <p class="text-[30px] font-[400] font-[baloo tammudu] leading-[1] tracking-0 text-white ">Go For a walking</p>
         <div class="absolute left-[566px] flex items-center gap-[19px] h-[50px] w-[135px]">
